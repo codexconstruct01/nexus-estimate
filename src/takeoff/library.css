@@ -1,0 +1,46 @@
+/* Electrical library dialog */
+.ws-modal.lib { width: min(900px, 94vw); height: min(680px, 90vh); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+.lib .ws-modal-head { margin: 0; }
+.lib-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); }
+.lib-tabs button { border: 0; background: none; font: inherit; font-weight: 500; color: var(--ink-3); padding: 6px 10px 8px; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.lib-tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
+.lib-search { display: flex; align-items: center; gap: 6px; padding: 0 8px; height: 30px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-3); }
+.lib-search input { flex: 1; border: 0 !important; background: none; box-shadow: none !important; padding: 0; font-size: 12.5px; }
+.lib-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 14px; }
+.lib-nav { overflow: auto; display: flex; flex-direction: column; gap: 1px; }
+.lib-nav button { display: flex; justify-content: space-between; gap: 6px; text-align: left; border: 0; background: none; font: inherit; color: var(--ink-2); padding: 6px 8px; border-radius: 5px; cursor: pointer; }
+.lib-nav button:hover { background: var(--hover); }
+.lib-nav button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.lib-list { overflow: auto; min-height: 0; padding-right: 4px; }
+.lib-list header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lib-list p { margin: 2px 0 8px; line-height: 1.45; }
+.lib-list section + section { margin-top: 16px; }
+.lib-link { border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; padding: 2px 4px; }
+.lib-item { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-bottom: 1px solid var(--line-2); cursor: pointer; }
+.lib-item:hover { background: var(--hover); }
+.lib-item input { margin: 0; flex: none; }
+.lib-item svg { flex: none; }
+.lib-item b { width: 78px; flex: none; font-weight: 600; }
+.lib-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-item small { color: var(--ink-3); white-space: nowrap; }
+.lib-item.old { opacity: 0.55; cursor: default; }
+.lib-labels { max-height: 168px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin: 4px 0 8px; }
+.lib-list .lib-note { background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 5px; }
+.lib-parts { margin-bottom: 8px; }
+.lib-parts td { padding: 4px 8px; }
+.lib-parts input { width: 68px; height: 24px; text-align: right; padding: 0 6px; font-size: 12px; }
+.lib-parts input[aria-invalid='true'] { border-color: var(--bad); }
+.lib-foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.lib-scope { flex: 1; }
+.lib-scope ul { margin: 0 0 8px; padding-left: 18px; color: var(--ink-2); line-height: 1.5; }
+.lib-srow { display: grid; grid-template-columns: minmax(0, 1fr) auto 220px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line-2); }
+.lib-srow b { font-weight: 600; }
+.lib-srow small { display: block; color: var(--ink-3); }
+.lib-srow input { height: 28px; font-size: 12px; min-width: 0; }
+@media (max-width: 720px) {
+  .lib-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .lib-nav { flex-direction: row; }
+  .lib-nav button { white-space: nowrap; }
+  .lib-srow { grid-template-columns: minmax(0, 1fr) auto; }
+  .lib-srow input { grid-column: 1 / -1; }
+}

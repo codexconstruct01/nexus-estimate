@@ -1,0 +1,149 @@
+/* Outreach pages (ported from UpscaleLeads). Every rule is scoped under .outreach, so nothing here reaches a Loam
+   page. UL's colour variables are remapped onto Loam's design tokens, so light, dark and glass all follow Loam; classes
+   the two apps share (.btn, .card, .card-head, .stat, .tabs, .seg, .modal, .drawer, .badge, .empty, .page, .page-head,
+   .table-wrap) deliberately keep Loam's rules and are only patched here where UL's markup differs. */
+
+.growth .outreach {
+  --muted: var(--text-3);
+  --brand: var(--accent);
+  --brand-2: var(--accent-hover);
+  --brand-soft: var(--accent-soft);
+  --good: var(--ok);
+  --good-soft: var(--ok-soft);
+  --bad: var(--err);
+  --bad-soft: var(--err-soft);
+  --grid: var(--chart-grid);
+  --axis: var(--chart-axis);
+  --ol-solid: var(--surface); /* behind sticky headers */
+}
+
+/* ---- layout helpers */
+.growth .outreach .spacer { flex: 1; }
+.growth .outreach .row { gap: 12px; flex-wrap: wrap; }
+.growth .outreach .col { gap: 12px; }
+.growth .outreach .grid { gap: 16px; }
+.growth .outreach .grid > * { min-width: 0; }
+.growth .outreach .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.growth .outreach .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.growth .outreach .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.growth .outreach .g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.growth .outreach .g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.growth .outreach .side-r { grid-template-columns: minmax(0, 1fr) 300px; }
+.growth .outreach .side-l { grid-template-columns: 260px minmax(0, 1fr); }
+.growth .outreach .muted { color: var(--muted); }
+.growth .outreach .text-2 { color: var(--text-2); }
+.growth .outreach .small { font-size: 12.5px; }
+.growth .outreach .num { font-variant-numeric: tabular-nums; }
+
+/* ---- cards and stats */
+.growth .outreach .stat .hint { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.growth .outreach .empty h3 { color: var(--text); }
+.growth .outreach .alert { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--text); font-size: 13px; }
+.growth .outreach .alert.warn { background: var(--warn-soft); }
+.growth .outreach .alert.bad { background: var(--bad-soft); }
+
+/* ---- form controls: UL styles bare elements, Loam styles .input/.select/.textarea */
+.growth .outreach input:not([type='checkbox']):not([type='radio']):not([type='color']),
+.growth .outreach select,
+.growth .outreach textarea { width: 100%; height: 32px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 0 10px; font: 13px var(--font); }
+.growth .outreach textarea { height: auto; min-height: 100px; padding: 8px 10px; resize: vertical; line-height: 1.5; }
+.growth .outreach input[type='color'] { width: 100%; height: 32px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); padding: 2px; }
+.growth .outreach input:focus, .growth .outreach select:focus, .growth .outreach textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.growth .outreach input[type='checkbox'] { width: auto; accent-color: var(--brand); }
+.growth .outreach label.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 550; color: var(--text-2); }
+.growth .outreach label.field .help { font-weight: 400; color: var(--muted); font-size: 12px; }
+.growth .outreach .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; cursor: pointer; }
+.growth .outreach .search { max-width: 280px; }
+
+/* ---- toggle */
+.growth .outreach .toggle { position: relative; width: 36px; height: 20px; flex: none; }
+.growth .outreach .toggle input { opacity: 0; width: 0; height: 0; }
+.growth .outreach .toggle span { position: absolute; inset: 0; background: var(--border-strong); border-radius: 99px; transition: 0.15s; cursor: pointer; }
+.growth .outreach .toggle span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: white; border-radius: 50%; transition: 0.15s; }
+.growth .outreach .toggle input:checked + span { background: var(--brand); }
+.growth .outreach .toggle input:checked + span::before { transform: translateX(16px); }
+
+/* ---- tables: Loam's table.list look */
+.growth .outreach table { width: 100%; border-collapse: collapse; }
+.growth .outreach th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); white-space: nowrap; }
+.growth .outreach td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.growth .outreach tr:last-child td { border-bottom: 0; }
+.growth .outreach tr.clickable { cursor: pointer; }
+.growth .outreach tr.clickable:hover td { background: var(--surface-2); }
+
+/* ---- badges: UL's tone names */
+.growth .outreach .badge.good { background: var(--good-soft); color: var(--good); }
+.growth .outreach .badge.bad { background: var(--bad-soft); color: var(--bad); }
+.growth .outreach .badge.brand { background: var(--brand-soft); color: var(--brand); }
+
+/* ---- tabs and segmented controls: UL marks the current one with .active, Loam with .on */
+.growth .outreach .tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+.growth .outreach .seg button.active { background: var(--accent-soft); color: var(--accent); }
+
+/* ---- overlays */
+.growth .outreach .overlay { position: fixed; inset: 0; background: rgba(20, 18, 16, 0.45); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.growth .outreach .modal.wide { width: min(880px, 100%); }
+.growth .outreach .modal-body { display: flex; flex-direction: column; }
+.growth .outreach .drawer-overlay { position: fixed; inset: 0; background: rgba(20, 18, 16, 0.25); z-index: 40; }
+
+/* ---- inbox */
+.growth .outreach .inbox { display: grid; grid-template-columns: 220px 360px 1fr; height: calc(100vh - 52px); }
+.growth .outreach .inbox > * { min-height: 0; overflow-y: auto; }
+.growth .outreach .nav-section { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); padding: 14px 10px 6px; }
+.growth .outreach .inbox-filters { border-right: 1px solid var(--border); padding: 14px 10px; background: var(--surface); }
+.growth .outreach .inbox-filters button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 7px 10px; border: 0; background: none; border-radius: var(--radius-sm); font: inherit; color: var(--text-2); cursor: pointer; text-align: left; }
+.growth .outreach .inbox-filters button:hover { background: var(--surface-2); }
+.growth .outreach .inbox-filters button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.growth .outreach .inbox-filters button .n { margin-left: auto; font-size: 12px; color: var(--muted); }
+.growth .outreach .inbox-list { border-right: 1px solid var(--border); background: var(--surface); }
+.growth .outreach .thread-item { padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; gap: 10px; }
+.growth .outreach .thread-item:hover { background: var(--surface-2); }
+.growth .outreach .thread-item.active { background: var(--accent-soft); }
+.growth .outreach .thread-item.unread .who { font-weight: 700; }
+.growth .outreach .thread-view { display: flex; flex-direction: column; }
+.growth .outreach .msg { max-width: none; white-space: normal; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.growth .outreach .msg.out { background: var(--surface-2); }
+.growth .outreach .msg-body { white-space: pre-wrap; line-height: 1.55; margin-top: 8px; word-break: break-word; }
+
+/* ---- sequence editor */
+.growth .outreach .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.growth .outreach .step-rail { display: flex; flex-direction: column; align-items: center; }
+.growth .outreach .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.growth .outreach .step-line { flex: 1; width: 2px; background: var(--border); margin: 6px 0; }
+.growth .outreach .var-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.growth .outreach .var-tabs button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.growth .outreach .var-tabs button.active { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+.growth .outreach .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.growth .outreach .chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); padding: 2px 8px; font-size: 12px; cursor: pointer; font-family: var(--mono); }
+.growth .outreach .chip:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ---- charts */
+.growth .outreach .chart { overflow: visible; }
+.growth .outreach .chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.growth .outreach .chart .grid { gap: 0; }
+.growth .outreach .chart .grid line { stroke: var(--grid); stroke-width: 1; }
+.growth .outreach .chart .baseline { stroke: var(--axis); stroke-width: 1; }
+.growth .outreach .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.growth .outreach .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin: 0; vertical-align: baseline; }
+.growth .outreach .tooltip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12.5px; box-shadow: var(--shadow-lg); min-width: 140px; z-index: 3; }
+.growth .outreach .tooltip .t-row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+.growth .outreach .bar-row { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; }
+.growth .outreach .bar-track { height: 10px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.growth .outreach .bar-fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.growth .outreach .meter { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; min-width: 60px; }
+.growth .outreach .meter > div { height: 100%; border-radius: 99px; }
+
+/* ---- responsive */
+@media (max-width: 1100px) {
+  .growth .outreach .g4, .growth .outreach .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .growth .outreach .g3, .growth .outreach .g21, .growth .outreach .side-r, .growth .outreach .side-l { grid-template-columns: minmax(0, 1fr); }
+  .growth .outreach .inbox { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .growth .outreach .inbox > * { overflow: visible; }
+}
+@media (max-width: 820px) {
+  .growth .outreach .g2 { grid-template-columns: minmax(0, 1fr); }
+  .growth .outreach .bar-row { grid-template-columns: 110px 1fr 40px; }
+}
+
+/* ---- UI 2.0 glass: Loam's glass.css already restyles .btn, .card, .modal, .drawer, .tabs and .seg by class; this
+   covers the elements that only Outreach has. */

@@ -1,0 +1,55 @@
+/* Tracer (AI assistant) status bar: a plain dark strip, same in light and dark themes. */
+.tracer-stack {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 2000;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: max-content; max-width: min(920px, calc(100vw - 24px)); pointer-events: none;
+}
+/* In the main app the bar sits at the top of the page content and pushes it down. */
+.tracer-stack.top { position: sticky; top: 8px; left: auto; transform: none; align-items: flex-start; width: auto; max-width: 100%; margin: -12px 0 14px; }
+.tracer-stack.below-bar { top: 54px; }
+
+.tracer-banner {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%;
+  height: 34px; padding: 0 6px 0 12px; border-radius: 6px;
+  background: #18222b; color: #dbe4e9; border: 1px solid #2b3945;
+  box-shadow: 0 4px 14px rgba(10, 18, 26, 0.22);
+  font: 13px/1 var(--ui-font); white-space: nowrap;
+}
+.tracer-banner.done { background: #16261f; border-color: #2a4537; }
+
+.tracer-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; display: grid; place-items: center; }
+.tracer-banner.working .tracer-dot { animation: tracer-blink 1.2s ease-in-out infinite; }
+.tracer-banner.done .tracer-dot { width: 14px; height: 14px; background: #3fb57f; color: #0d1f16; font-size: 9px; font-weight: 700; }
+
+.tracer-glyph { flex: none; color: #7fd8cb; width: 16px; height: 16px; }
+.tracer-title { flex: none; color: #b7c5cd; }
+.tracer-title b { color: #fff; font-weight: 600; }
+.tracer-chip { flex: 0 1 auto; min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; color: #e7eef2; font-weight: 600; }
+.tracer-chip + .tracer-chip, .tracer-title + .tracer-chip { padding-left: 10px; border-left: 1px solid #34434f; }
+.tracer-chip.sheet { color: #8fe3d6; }
+.tracer-msg { flex: 1 1 auto; min-width: 60px; max-width: 340px; overflow: hidden; text-overflow: ellipsis; color: #a9b8c1; }
+.tracer-meta { flex: none; display: flex; gap: 10px; color: #8799a5; font-size: 12px; font-variant-numeric: tabular-nums; }
+.tracer-meta:empty { display: none; }
+
+.tracer-btn {
+  flex: none; height: 24px; padding: 0 9px; border-radius: 4px; cursor: pointer;
+  border: 1px solid #3a4a57; background: transparent; color: #dbe4e9;
+  font: 600 12px var(--ui-font); display: inline-flex; align-items: center; text-decoration: none;
+}
+.tracer-btn:hover { background: #24313c; color: #fff; text-decoration: none; }
+.tracer-btn.on { background: #2dd4bf; border-color: #2dd4bf; color: #0b1f1c; }
+.tracer-x {
+  flex: none; width: 24px; height: 24px; border-radius: 4px; border: 0; cursor: pointer;
+  background: transparent; color: #8799a5; font-size: 16px; line-height: 1;
+}
+.tracer-x:hover { background: #24313c; color: #fff; }
+.tracer-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@keyframes tracer-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .tracer-banner.working .tracer-dot { animation: none; } }
+@media (max-width: 720px) { .tracer-msg { display: none; } }
+
+/* In the takeoff the bar sits over the top of the sheet: move the sheet's own floating bars below it. */
+.ws:has(.tracer-stack.below-bar) .st-aids { top: 48px; }
+.ws:has(.tracer-stack.below-bar) .st-fbanner { top: 92px; }
+.ws:has(.tracer-stack.below-bar) .st-legend.tl, .ws:has(.tracer-stack.below-bar) .st-center:has(.st-fbanner) .cv-selbar { top: 136px; }

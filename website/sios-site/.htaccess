@@ -1,0 +1,2 @@
+# For Apache hosts (most shared hosting): show the site's own page for missing addresses.
+ErrorDocument 404 /404.html

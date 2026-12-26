@@ -1,0 +1,63 @@
+/* Subjects panel, label settings, shortcuts, quick calc. */
+.sj-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--panel); }
+.sj-head { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border); }
+.sj-tools { display: flex; gap: 6px; padding: 8px; }
+.sj-tools input { min-width: 0; }
+.sj-tree { flex: 1; overflow: auto; outline: none; padding-bottom: 8px; }
+.sj-tree:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-soft); }
+.sj-subject { display: flex; align-items: center; gap: 6px; margin: 6px 6px 2px; padding: 6px 10px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; font-weight: 600; cursor: pointer; user-select: none; }
+.sj-subject.drop { outline: 2px dashed var(--accent); outline-offset: -2px; border-radius: 6px; background: var(--accent-soft); }
+.sj-caret { width: 12px; color: var(--muted); flex: none; }
+.sj-sname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sj-cost { flex: none; font-variant-numeric: tabular-nums; }
+.sj-label { display: flex; align-items: center; gap: 8px; margin: 1px 6px; padding: 6px 10px 6px 22px; cursor: pointer; border-radius: 6px; position: relative; transition: background-color 0.12s ease; }
+.sj-label:hover { background: var(--panel-2); }
+.sj-label.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.sj-label.active::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--accent); }
+.sj-label.off .sj-lname, .sj-label.off .sj-qty { opacity: 0.45; }
+.sj-lname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sj-lock { font-size: 11px; line-height: 1; opacity: 0.75; flex: none; }
+.sj-qty { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sj-acts { display: none; gap: 2px; flex: none; }
+.sj-label:hover .sj-acts, .sj-label:focus-within .sj-acts { display: flex; }
+.sj-label:hover .sj-qty { display: none; }
+.sj-subject .sj-act { opacity: 0; }
+.sj-subject:hover .sj-act { opacity: 1; }
+.sj-err { background: var(--danger-soft); color: var(--danger); padding: 6px 8px; border-radius: 6px; font-size: 12px; }
+.sj-form-inline { display: flex; flex-direction: column; gap: 8px; padding: 8px; margin: 0 8px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel-2); }
+.sj-palette { display: flex; flex-wrap: wrap; gap: 5px; }
+.sj-pal { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+.sj-pal.on { border-color: var(--text); }
+.sj-pal.custom { position: relative; display: inline-flex; align-items: center; justify-content: center; background: var(--panel); color: var(--muted); font-size: 13px; overflow: hidden; }
+.sj-pal.custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; padding: 0; border: 0; }
+
+.sj-modal-back { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+.sj-modal { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); width: 640px; max-width: 100%; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.sj-modal-head, .sj-modal-foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+.sj-modal-head { border-bottom: 1px solid var(--border); }
+.sj-modal-foot { border-top: 1px solid var(--border); }
+.sj-modal-body { padding: 14px; overflow: auto; min-height: 0; }
+.sj-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.sj-form .wide { grid-column: 1 / -1; }
+.sj-form input, .sj-form select, .sj-form textarea { width: 100%; }
+.sj-form input[type="checkbox"] { width: auto; }
+.sj-formula { font-family: ui-monospace, Consolas, monospace; color: var(--text); background: var(--panel-2); padding: 5px 8px; border-radius: 6px; font-size: 12px; }
+
+.sj-help { width: 760px; }
+.sj-help-grid { columns: 2; column-gap: 24px; }
+.sj-help-grid section { break-inside: avoid; margin-bottom: 14px; }
+.sj-help-grid h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.sj-help-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.sj-help-keys { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+kbd { display: inline-block; min-width: 20px; text-align: center; padding: 1px 6px; font: 600 11px ui-monospace, Consolas, monospace; background: var(--panel-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; color: var(--text); }
+.sj-keychip { background: none; border: 0; padding: 2px; cursor: pointer; border-radius: 6px; font: inherit; color: var(--muted); }
+.sj-keychip:hover { background: var(--panel-2); }
+.sj-keychip.cap { outline: 2px solid var(--accent); }
+.sj-keychip.changed kbd { border-color: var(--accent); }
+
+.sj-calc { position: fixed; right: 20px; bottom: 20px; width: 300px; z-index: 900; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+.sj-calc-result { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.sj-calc-val { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sj-calc-hist { margin-top: 8px; display: flex; flex-direction: column; max-height: 180px; overflow: auto; }
+.sj-calc-h { display: flex; justify-content: space-between; gap: 8px; background: none; border: 0; border-top: 1px solid var(--border); padding: 4px 2px; font: inherit; font-size: 12px; color: var(--text); cursor: pointer; text-align: left; }
+.sj-calc-h:hover { background: var(--panel-2); }
